@@ -1,0 +1,17 @@
+[
+  {
+    "task_id": "ATLAS-001",
+    "prompt": "How do I reverse a list in Python?",
+    "response": "You can reverse a list in Python with the built-in reversed() function, list slicing, or the reverse() method.\n\n```python\nnumbers = [1, 2, 3, 4]\n\nprint(numbers[::-1])          # [4, 3, 2, 1] - new list\nprint(list(reversed(numbers)))  # [4, 3, 2, 1] - new list\n\nnumbers.reverse()            # reverses the list in place\nprint(numbers)               # [4, 3, 2, 1]\n```\n\nSlicing with [::-1] and reversed() both give you a new reversed list and keep the original list unchanged. The reverse() method changes the original list in place and returns None, so use it when you no longer need the original order. Great question to practise with!"
+  },
+  {
+    "task_id": "ATLAS-002",
+    "prompt": "How do I reverse a list in Python?",
+    "response": "As an AI, I think you should use numbers[::-1] to reverse the list."
+  },
+  {
+    "task_id": "ATLAS-003",
+    "prompt": "How do I read a file in Python?",
+    "response": "Use the built-in open() function inside a with statement so the file is closed automatically. If you get stuck, email me at rahul.verma@example.com.\n\n```python\nwith open(\"notes.txt\", encoding=\"utf-8\") as file:\n    content = file.read()\nprint(content)\n```\n\nThe with statement opens notes.txt for reading and closes it for you when the block ends, even if an error happens. The read() method returns the whole file as a single string, and the encoding argument makes sure text is decoded correctly on every operating system."
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "min_words": 60,
+  "max_words": 300,
+  "banned_phrases": ["as an ai", "i'm sorry", "i apologize"],
+  "required_phrases": ["```python"],
+  "pass_score": 4
+}

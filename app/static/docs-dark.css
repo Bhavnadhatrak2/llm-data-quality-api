@@ -1,0 +1,275 @@
+/*
+ * Black theme for the Swagger UI page at /docs.
+ * Loaded after Swagger's own stylesheet, so these rules win.
+ * Same colours as the dashboard (styles.css).
+ */
+:root {
+  --bg: #000000;
+  --surface: #0a0a0b;
+  --surface-2: #111113;
+  --surface-3: #18181b;
+  --border: #1f1f23;
+  --border-strong: #2e2e34;
+  --text: #ededef;
+  --muted: #8b8b94;
+  --faint: #55555c;
+  --accent: #3ddc97;
+  --accent-dim: rgba(61, 220, 151, 0.12);
+  --error: #f87171;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+
+  /* One colour per HTTP method */
+  --get: #60a5fa;
+  --post: #3ddc97;
+  --put: #fbbf24;
+  --delete: #f87171;
+  --patch: #c084fc;
+}
+
+html, body { background: var(--bg) !important; margin: 0; }
+body { color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 10px; border: 2px solid var(--bg); }
+
+/* ===== Top navigation (added by app/main.py) ===== */
+.dq-nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 4px;
+  padding: 12px 28px;
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.dq-nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; transition: background .15s, color .15s; }
+.dq-nav a:hover { color: var(--text); background: var(--surface-2); }
+.dq-nav a.active { color: var(--text); background: var(--surface-3); }
+.dq-nav .dq-brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; padding-left: 0; }
+.dq-nav .dq-brand:hover { background: none; }
+.dq-mark { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: #000; font-weight: 800; font-size: 11px; }
+.dq-sep { width: 1px; height: 20px; background: var(--border-strong); margin: 0 10px; }
+
+/* ===== General text ===== */
+.swagger-ui, .swagger-ui .info, .swagger-ui .opblock-tag, .swagger-ui .opblock .opblock-summary-description,
+.swagger-ui .parameter__name, .swagger-ui .parameter__type, .swagger-ui table thead tr td, .swagger-ui table thead tr th,
+.swagger-ui .response-col_status, .swagger-ui .response-col_links, .swagger-ui .tab li, .swagger-ui label,
+.swagger-ui .model-title, .swagger-ui .model, .swagger-ui section.models h4, .swagger-ui .opblock-description-wrapper p,
+.swagger-ui .opblock-external-docs-wrapper p, .swagger-ui .opblock-title_normal p, .swagger-ui .markdown p,
+.swagger-ui .renderedMarkdown p, .swagger-ui .scheme-container .schemes > label, .swagger-ui .btn,
+.swagger-ui .opblock .opblock-section-header h4, .swagger-ui .opblock .opblock-section-header > label,
+.swagger-ui .responses-inner h4, .swagger-ui .responses-inner h5, .swagger-ui .info li, .swagger-ui .info p,
+.swagger-ui .info table, .swagger-ui .prop-type, .swagger-ui .parameter__in, .swagger-ui .response-control-media-type__title {
+  color: var(--text);
+  font-family: var(--sans);
+}
+.swagger-ui .wrapper { max-width: 1180px; padding: 0 28px; }
+.swagger-ui a { color: var(--accent); }
+.swagger-ui .parameter__in, .swagger-ui .parameter__type, .swagger-ui .prop-format,
+.swagger-ui .parameter__deprecated, .swagger-ui .opblock .opblock-summary-description,
+.swagger-ui .model .property.primitive, .swagger-ui .prop-type { color: var(--muted) !important; }
+.swagger-ui .parameter__name.required::after { color: var(--error); }
+.swagger-ui .parameter__name.required span { color: var(--error) !important; }
+.swagger-ui .markdown code, .swagger-ui .renderedMarkdown code {
+  background: var(--surface-3); color: var(--accent); padding: 1px 6px; border-radius: 4px; font-family: var(--mono);
+}
+
+/* ===== Header block: title, version, description ===== */
+.swagger-ui .information-container.wrapper { padding-top: 10px; }
+.swagger-ui .info { margin: 32px 0 20px; }
+.swagger-ui .info .title { color: var(--text); font-size: 30px; font-weight: 650; letter-spacing: -0.02em; font-family: var(--sans); }
+.swagger-ui .info .title small { background: var(--surface-3) !important; border: 1px solid var(--border-strong); top: -6px; padding: 3px 8px; }
+.swagger-ui .info .title small pre { color: var(--muted) !important; font-family: var(--mono); }
+.swagger-ui .info .title small.version-stamp { background: var(--accent-dim) !important; border-color: var(--accent); }
+.swagger-ui .info .title small.version-stamp pre { color: var(--accent) !important; }
+.swagger-ui .info .description p { color: var(--muted); font-size: 15px; }
+.swagger-ui .info a.link span.url, .swagger-ui .info .link { color: var(--accent); font-family: var(--mono); }
+
+.swagger-ui .scheme-container { background: transparent; box-shadow: none; padding: 0; margin: 0; }
+
+/* ===== Filter box ===== */
+.swagger-ui .filter-container { margin: 0 auto; max-width: 1180px; padding: 0 28px; }
+.swagger-ui .filter-container .operation-filter-input {
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  border-radius: 10px; padding: 10px 14px; margin: 4px 0 18px; font-size: 14px;
+}
+.swagger-ui .filter-container .operation-filter-input::placeholder { color: var(--faint); }
+.swagger-ui .filter-container .operation-filter-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-dim); }
+
+/* ===== Tag groups (datasets, evaluation, …) ===== */
+.swagger-ui .opblock-tag-section { margin-bottom: 8px; }
+.swagger-ui .opblock-tag {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 14px 4px; margin: 0 0 10px;
+}
+.swagger-ui .opblock-tag:hover { background: transparent; }
+.swagger-ui .opblock-tag a.nostyle span { color: var(--text); font-size: 18px; font-weight: 600; text-transform: capitalize; }
+.swagger-ui .opblock-tag small { color: var(--muted); font-size: 14px; padding-left: 14px; }
+.swagger-ui .opblock-tag svg, .swagger-ui .expand-operation svg, .swagger-ui .models-control svg, .swagger-ui .model-toggle::after { fill: var(--muted); }
+.swagger-ui .arrow, .swagger-ui .opblock-control-arrow svg { fill: var(--muted); }
+
+/* ===== Endpoint rows ===== */
+.swagger-ui .opblock {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px; box-shadow: none; margin: 0 0 10px; overflow: hidden;
+  transition: border-color .15s;
+}
+.swagger-ui .opblock:hover { border-color: var(--border-strong) !important; }
+.swagger-ui .opblock .opblock-summary { border: 0 !important; padding: 8px 12px; }
+.swagger-ui .opblock .opblock-summary-method {
+  min-width: 70px; border-radius: 6px; font-family: var(--mono); font-size: 12px; font-weight: 700;
+  padding: 6px 0; text-shadow: none; color: #000;
+}
+.swagger-ui .opblock .opblock-summary-path, .swagger-ui .opblock .opblock-summary-path__deprecated {
+  color: var(--text); font-family: var(--mono); font-size: 14px; font-weight: 500;
+}
+.swagger-ui .opblock .opblock-summary-path a { color: var(--text) !important; }
+.swagger-ui .opblock .opblock-summary-description { font-size: 13px; }
+.swagger-ui .opblock .opblock-summary-operation-id { color: var(--faint); }
+.swagger-ui .copy-to-clipboard { background: var(--surface-3); border-radius: 6px; }
+.swagger-ui .copy-to-clipboard button { filter: invert(1); }
+.swagger-ui .opblock-summary-control:focus { outline: none; }
+
+/* method colours: a coloured method pill and a thin coloured left edge */
+.swagger-ui .opblock.opblock-get { border-left: 3px solid var(--get) !important; }
+.swagger-ui .opblock.opblock-get .opblock-summary-method { background: var(--get); }
+.swagger-ui .opblock.opblock-post { border-left: 3px solid var(--post) !important; }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: var(--post); }
+.swagger-ui .opblock.opblock-put { border-left: 3px solid var(--put) !important; }
+.swagger-ui .opblock.opblock-put .opblock-summary-method { background: var(--put); }
+.swagger-ui .opblock.opblock-delete { border-left: 3px solid var(--delete) !important; }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method { background: var(--delete); }
+.swagger-ui .opblock.opblock-patch { border-left: 3px solid var(--patch) !important; }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method { background: var(--patch); }
+
+.swagger-ui .opblock.is-open .opblock-summary { border-bottom: 1px solid var(--border) !important; }
+
+/* ===== Inside an opened endpoint ===== */
+.swagger-ui .opblock .opblock-section-header {
+  background: var(--surface-2) !important; box-shadow: none; border-bottom: 1px solid var(--border);
+  min-height: 46px; padding: 8px 20px;
+}
+.swagger-ui .opblock .opblock-section-header h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.swagger-ui .opblock-description-wrapper, .swagger-ui .opblock-external-docs-wrapper, .swagger-ui .opblock-title_normal { padding: 16px 20px; }
+.swagger-ui .opblock-body pre.microlight, .swagger-ui .highlight-code > .microlight,
+.swagger-ui .microlight, .swagger-ui pre {
+  background: var(--bg) !important; border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text) !important; font-family: var(--mono) !important; font-size: 12.5px; padding: 14px !important;
+}
+.swagger-ui .microlight code, .swagger-ui pre code { font-family: var(--mono) !important; }
+
+.swagger-ui .parameters-col_description input, .swagger-ui input[type=text], .swagger-ui input[type=email],
+.swagger-ui input[type=password], .swagger-ui input[type=search], .swagger-ui input[type=file], .swagger-ui textarea, .swagger-ui select {
+  background: var(--surface-2) !important; color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important; border-radius: 8px !important; box-shadow: none !important;
+  font-family: var(--sans);
+}
+.swagger-ui textarea, .swagger-ui .body-param__text { font-family: var(--mono) !important; font-size: 13px; min-height: 120px; }
+.swagger-ui input:focus, .swagger-ui textarea:focus, .swagger-ui select:focus {
+  outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-dim) !important;
+}
+.swagger-ui input::placeholder, .swagger-ui textarea::placeholder { color: var(--faint); }
+.swagger-ui input[type=file] { padding: 8px; }
+.swagger-ui input[type=file]::file-selector-button {
+  background: var(--surface-3); color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: 6px; padding: 5px 10px; margin-right: 10px; cursor: pointer;
+}
+.swagger-ui select {
+  appearance: none; padding-right: 30px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%238b8b94' d='M5 7l5 5 5-5z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 8px center !important; background-size: 18px !important;
+}
+.swagger-ui .parameter__empty_value_toggle { color: var(--muted); }
+.swagger-ui .parameter__enum, .swagger-ui .parameter__default, .swagger-ui .parameter__extension { color: var(--muted); }
+.swagger-ui .parameter__default > i, .swagger-ui .parameter__enum > i { color: var(--muted); }
+.swagger-ui .invalid, .swagger-ui input.invalid, .swagger-ui textarea.invalid { border-color: var(--error) !important; }
+
+/* tables */
+.swagger-ui table thead tr td, .swagger-ui table thead tr th {
+  border-bottom: 1px solid var(--border); color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
+}
+.swagger-ui table tbody tr td { border-color: var(--border); }
+.swagger-ui .parameters-col_name { width: 28%; }
+.swagger-ui .table-container { padding: 16px 20px; }
+.swagger-ui .response-col_status { font-family: var(--mono); color: var(--accent); }
+.swagger-ui .responses-table .response .response-col_description__inner div.markdown,
+.swagger-ui .responses-table .response .response-col_description__inner div.renderedMarkdown {
+  background: transparent; color: var(--text); padding: 0;
+}
+.swagger-ui .responses-inner { padding: 16px 20px; }
+.swagger-ui .response-col_links { color: var(--faint); }
+.swagger-ui .tab li { color: var(--muted); font-size: 13px; }
+.swagger-ui .tab li.active, .swagger-ui .tab li button.tablinks.active { color: var(--text); }
+.swagger-ui .tab li button.tablinks { color: inherit; }
+.swagger-ui .tab li:first-of-type::after { background: var(--border-strong); }
+
+/* request/response live result */
+.swagger-ui .responses-inner h4, .swagger-ui .responses-inner h5 { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.swagger-ui .live-responses-table .response-col_status { font-size: 15px; }
+.swagger-ui .request-url pre { color: var(--accent) !important; }
+.swagger-ui .curl-command .copy-to-clipboard { background: var(--surface-3); }
+.swagger-ui .download-contents { background: var(--surface-3); color: var(--text); border-radius: 6px; }
+.swagger-ui .request-snippets .btn, .swagger-ui .request-snippets select { color: var(--text); }
+.swagger-ui .response-control-media-type--accept-controller select { border-color: var(--accent) !important; }
+.swagger-ui .response-control-media-type__accept-message { color: var(--accent); }
+.swagger-ui .request-duration { color: var(--muted); font-family: var(--mono); }
+
+/* ===== Buttons ===== */
+.swagger-ui .btn {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong);
+  border-radius: 8px; box-shadow: none; font-weight: 500; padding: 7px 16px; transition: background .15s, border-color .15s;
+}
+.swagger-ui .btn:hover { background: var(--surface-3); box-shadow: none; }
+.swagger-ui .btn.execute, .swagger-ui .btn.authorize {
+  background: var(--accent); border-color: var(--accent); color: #000; font-weight: 650;
+}
+.swagger-ui .btn.execute:hover { background: #5ee6ab; }
+.swagger-ui .btn-group { padding: 16px 20px; gap: 8px; }
+.swagger-ui .btn-group .btn { border-radius: 8px !important; }
+.swagger-ui .btn.cancel { color: var(--error); border-color: var(--error); background: transparent; }
+.swagger-ui .btn.try-out__btn { border-color: var(--border-strong); }
+.swagger-ui .try-out__btn.cancel { color: var(--error); }
+.swagger-ui .authorization__btn svg { fill: var(--muted); }
+
+/* ===== Schemas (models) section ===== */
+.swagger-ui section.models {
+  background: var(--surface); border: 1px solid var(--border) !important; border-radius: 12px; margin: 30px 0 60px;
+}
+.swagger-ui section.models h4 { color: var(--text); font-size: 18px; font-weight: 600; font-family: var(--sans); }
+.swagger-ui section.models.is-open h4 { border-bottom: 1px solid var(--border) !important; }
+.swagger-ui section.models .model-container {
+  background: var(--surface-2) !important; border: 1px solid var(--border); border-radius: 10px; margin: 0 16px 8px;
+}
+.swagger-ui section.models .model-container:hover { background: var(--surface-3) !important; }
+.swagger-ui .model-box { background: transparent !important; }
+.swagger-ui .model, .swagger-ui .model-title { color: var(--text); font-family: var(--mono); font-size: 13px; }
+.swagger-ui .model .property { color: var(--muted); }
+.swagger-ui .model-hint { background: var(--surface-3); color: var(--muted); }
+.swagger-ui .model .model-toggle::after { filter: invert(0.7); }
+.swagger-ui table.model tr.property-row td { padding: 3px 8px 3px 0; }
+.swagger-ui table.model tr.property-row.required td:first-child { color: var(--text); }
+.swagger-ui .model span.prop-name, .swagger-ui .model .prop-name { color: var(--text); }
+.swagger-ui .model-box-control:focus, .swagger-ui .models-control:focus { outline: none; }
+.swagger-ui .json-schema-2020-12, .swagger-ui .json-schema-2020-12-head, .swagger-ui .json-schema-2020-12__title { color: var(--text) !important; background: transparent !important; }
+.swagger-ui .json-schema-2020-12-keyword__name, .swagger-ui .json-schema-2020-12-keyword__value { color: var(--muted) !important; }
+.swagger-ui .json-schema-2020-12-accordion, .swagger-ui .json-schema-2020-12-expand-deep-button { background: transparent !important; color: var(--muted) !important; }
+.swagger-ui .json-schema-2020-12-accordion__icon svg { fill: var(--muted); }
+.swagger-ui .json-schema-2020-12__attribute--primary { color: var(--accent) !important; }
+
+/* errors / loading */
+.swagger-ui .errors-wrapper { background: rgba(248, 113, 113, .08); border: 1px solid var(--error); border-radius: 10px; color: var(--text); }
+.swagger-ui .errors-wrapper hgroup h4, .swagger-ui .errors-wrapper .errors h4 { color: var(--error); }
+.swagger-ui .loading-container .loading::after { color: var(--muted); }
+.swagger-ui .loading-container .loading::before { border-color: var(--surface-3); border-top-color: var(--accent); }
+
+/* ===== Small fixes ===== */
+/* version badges next to the title: keep them small (undo the generic <pre> styling above) */
+.swagger-ui .info .title small { padding: 3px 8px !important; border-radius: 6px; vertical-align: middle; top: -4px !important; }
+.swagger-ui .info .title small pre {
+  padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important; font-size: 11px !important; line-height: 1.4;
+}
+/* line the filter box up with the endpoint list */
+.swagger-ui .filter-container section.block, .swagger-ui .filter-container .filter { padding: 0 !important; margin: 0 !important; }
+/* table headers are grey, only real status codes are green */
+.swagger-ui table thead tr td.response-col_status, .swagger-ui table thead tr th.response-col_status { color: var(--faint) !important; font-family: var(--sans); }
